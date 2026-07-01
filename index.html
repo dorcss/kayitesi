@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Kayitesi Ritah ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #0b1020, #1a1f3a, #2b1b3a);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= OPEN SCREEN ================= */
+        #openScreen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .openBox h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .openBox p {
+            font-size: 16px;
+            opacity: 0.8;
+            color: #ddd;
+        }
+
+        .openBox button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* ================= NIGHT SKY ================= */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: transparent;
+            z-index: -3;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* MOON */
+        .moon {
+            position: fixed;
+            top: 60px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+            z-index: -2;
+        }
+
+        /* FLOATING HEARTS */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff6b81;
+            font-size: 12px;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 0
+            }
+
+            to {
+                transform: translateY(-120vh);
+                opacity: 1
+            }
+        }
+
+        /* ================= CONTENT ================= */
+        section {
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 45px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            margin-top: 15px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            background: #fff;
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #secret {
+            display: none;
+            margin-top: 15px;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- OPEN SCREEN -->
+    <div id="openScreen">
+        <div class="openBox">
+            <h1>For Kayitesi Ritah ❤️</h1>
+            <p>A Digital magazine made with love just for you </p>
+            <button onclick="startSite()">Open With Love ❤️</button>
+        </div>
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp4" type="audio/mp4">
+    </audio>
+
+    <!-- NIGHT SKY -->
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+
+    <script>
+        /* CREATE STARS */
+        const starContainer = document.getElementById("stars");
+
+        for (let i = 0; i < 120; i++) {
+            let star = document.createElement("div");
+            star.classList.add("star");
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            starContainer.appendChild(star);
+        }
+
+        /* FLOATING HEARTS */
+        for (let i = 0; i < 25; i++) {
+            let h = document.createElement("div");
+            h.classList.add("heart");
+            h.innerHTML = "♥";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (Math.random() * 10 + 8) + "px";
+            h.style.animationDuration = (Math.random() * 6 + 6) + "s";
+            document.body.appendChild(h);
+        }
+    </script>
+
+    <!-- HERO -->
+    <section>
+        <div class="container card">
+            <h1>For Kayitesi Ritah</h1>
+            <p>
+                This is not just a website, and it is not just a collection of words on a screen. This is a small
+                emotional world built from love, memories, prayers, and everything your family carries in their hearts
+                for you every single day. Even though distance separates us physically, nothing in this world can ever
+                separate the love we have for you.
+
+                Wherever you are, whatever you are doing, and whatever you may be feeling in life right now, we want you
+                to know that you are never alone. You are always remembered in our thoughts, always included in our
+                prayers, and always held close in our hearts. This place is created so that whenever life feels heavy,
+                you can come here and feel a little closer to home again.
+
+                Take your time here. Breathe. Smile. Remember how deeply you are loved. And know that no matter how far
+                you go in life, you will always have a home in us, forever and always.
+
+                With endless love,
+                Your Family ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- IMAGE A -->
+    <section>
+        <div class="container"><img src="image/a.jpeg"></div>
+    </section>
+
+    <section>
+        <div class="container card">
+            <h2>From Family</h2>
+            <p>From your family, we want you to always remember one simple truth—you are deeply loved, beyond distance,
+                beyond time, and beyond everything life can change. Even if we are not physically close, our hearts are
+                always connected to yours in every moment of the day. Distance does not weaken our bond; instead, it
+                only makes our love grow stronger and more meaningful. You are always in our thoughts, always in our
+                prayers, and always in our hearts, no matter where you are or what you are doing. You will always have a
+                place where you belong, and that place is with us, forever.</p>
+        </div>
+    </section>
+
+    <!-- IMAGE B -->
+    <section>
+        <div class="container"><img src="image/b.jpeg"></div>
+    </section>
+
+    <section>
+        <div class="container card">
+            <h2>Appreciation</h2>
+            <p>Your kindness is your biggest beauty. Kayitesi Ritah, we want you to know how deeply we appreciate the
+                person you are becoming every single day. Your kindness is not something ordinary, it is gentle,
+                natural, and felt in everything you do, even in the smallest actions. Your strength inspires us more
+                than words can explain, because even when life becomes difficult, you still find a way to keep going
+                with grace and dignity. Your heart is pure and full of love, always thinking of others before yourself,
+                always caring, always giving warmth without expecting anything in return. And your personality carries a
+                light that makes people feel safe, understood, and valued. We see you, we appreciate you, and we are
+                endlessly proud of you for being exactly who you are. </p>
+        </div>
+    </section>
+
+    <!-- IMAGE C -->
+    <section>
+        <div class="container"><img src="image/c.jpeg"></div>
+    </section>
+
+    <section>
+        <div class="container card">
+            <h2>Prayer</h2>
+            <p>May God protect and guide you always. We pray for you every single day, with hearts full of love and hope
+                for your life. May God protect you in every step you take, whether you are walking through easy days or
+                difficult ones. May peace always stay in your heart, even when the world feels heavy or confusing. May
+                guidance follow you in every decision you make, showing you the right path even when things are unclear.
+                May happiness find you in simple moments, in quiet smiles, and in unexpected blessings that remind you
+                life is still beautiful. And when you feel weak or tired, may you be filled with strength that carries
+                you forward, reminding you that you are never alone and that brighter days are always ahead of you.</p>
+        </div>
+    </section>
+
+    <!-- IMAGE D -->
+    <section>
+        <div class="container"><img src="image/d.jpeg"></div>
+    </section>
+
+    <section>
+        <div class="container card">
+            <h2>10 Reasons We Love You</h2>
+            <p>Kindness, strength, heart, smile, care, respect, love, honesty, dreams, presence.</p>
+        </div>
+    </section>
+
+    <!-- IMAGE E -->
+    <section>
+        <div class="container"><img src="image/e.jpeg"></div>
+    </section>
+
+    <section>
+        <div class="container card">
+            <h2>Open When Life Feels Heavy</h2>
+            <p>we want you to pause for a moment and remember that you are never alone, even in your hardest days. Life
+                can sometimes feel overwhelming, but you are stronger than every challenge that comes your way. Take a
+                deep breath, close your eyes, and remind yourself that you are deeply loved, supported, and always in
+                our hearts. We believe in you, even when you doubt yourself. We are always cheering for you silently,
+                always praying for your peace, and always hoping you find strength in moments when you feel tired. No
+                matter what happens, better days are coming, and you will always find your way through everything.</p>
+
+            <button onclick="showSecret()">Tap me to Reveal the Message</button>
+
+            <p id="secret">You are never alone, you are deeply loved, and you will always have a home in our hearts ❤️
+            </p>
+        </div>
+    </section>
+
+    <script>
+        function showSecret() {
+            document.getElementById("secret").style.display = "block";
+        }
+
+        function startSite() {
+            document.getElementById("openScreen").style.display = "none";
+            document.getElementById("bgMusic").play();
+        }
+    </script>
+
+    <!-- IMAGE F -->
+    <section>
+        <div class="container"><img src="image/f.jpeg"></div>
+    </section>
+
+    <footer>Made with love ❤️ — Family</footer>
+
+</body>
+
+</html>
